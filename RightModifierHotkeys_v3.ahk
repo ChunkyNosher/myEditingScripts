@@ -224,7 +224,7 @@ LaunchYTDlpBatch() {
     }
     
     ; No existing process found, launch a new one
-    Run, "E:\Example Folder\yt-dlp batch downloader.bat", , , batchPID
+    Run, "E:\Example Folder\myEditingScripts\yt-dlp batch downloader.bat", , , batchPID
     
     ; Wait a bit for the process to start and store the PID
     Sleep, 1000
@@ -254,7 +254,7 @@ LaunchYTDlpBatchChecker() {
     }
     
     ; No existing process found, launch a new one
-    Run, "E:\Example Folder\yt-dlp-format-checker.bat", , , batchPID
+    Run, "E:\Example Folder\myEditingScripts\yt-dlp-format-checker.bat", , , batchPID
     
     ; Wait a bit for the process to start and store the PID
     Sleep, 1000
