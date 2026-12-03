@@ -49,6 +49,9 @@ timelinePanelTargetH := 607
 timelinePanelTolerance := 35
 PremiereTimelinePanelClassNN := ""
 
+; Optional personal overrides (gitignored): can reassign timelinePanelTarget* and timelinePanelTolerance
+#Include *i %A_ScriptDir%\personal\PREMIERE_MOD_Right_click_timeline.ahk
+
 
 #IfWinActive ahk_exe Adobe Premiere Pro.exe ;exact name was gotten from windowspy
 ;--------EVERYTHING BELOW THIS LINE WILL ONLY WORK INSIDE PREMIERE PRO!----------

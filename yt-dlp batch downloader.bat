@@ -1,4 +1,6 @@
 @echo off
+setlocal DisableDelayedExpansion
+cd /d "%~dp0" || exit /b 1
 setlocal EnableDelayedExpansion
 
 rem ==============================
@@ -11,30 +13,22 @@ rem Create dependencies and logs folders if they don't exist
 if not exist "%DEPS_FOLDER%" mkdir "%DEPS_FOLDER%"
 if not exist "%LOGS_FOLDER%" mkdir "%LOGS_FOLDER%"
 
-rem Define file paths inside dependencies folder
-set "LIST_FILE=%DEPS_FOLDER%\yt_download_list.txt"
-set "VIDEO_DIR_FILE=%DEPS_FOLDER%\video_dir.txt"
-set "AUDIO_DIR_FILE=%DEPS_FOLDER%\audio_dir.txt"
-set "THUMBNAIL_DIR_FILE=%DEPS_FOLDER%\thumbnail_dir.txt"
-set "BROWSER_FILE=%DEPS_FOLDER%\browser_choice.txt"
+rem Define private user file paths
+set "USER_FOLDER=personal\yt-dlp"
+if not exist "%USER_FOLDER%" mkdir "%USER_FOLDER%"
+set "LIST_FILE=%USER_FOLDER%\yt_download_list.txt"
+set "VIDEO_DIR_FILE=%USER_FOLDER%\video_dir.txt"
+set "AUDIO_DIR_FILE=%USER_FOLDER%\audio_dir.txt"
+set "THUMBNAIL_DIR_FILE=%USER_FOLDER%\thumbnail_dir.txt"
+set "BROWSER_FILE=%USER_FOLDER%\browser_choice.txt"
 set "TEMP_FORMAT_FILE=%DEPS_FOLDER%\temp_format_check.txt"
 
-rem Migrate old files to new location if they exist in the current directory
-if exist "yt_download_list.txt" (
-	if not exist "%LIST_FILE%" move "yt_download_list.txt" "%LIST_FILE%" >nul 2>&1
+rem Migrate user files from dependencies first, then the repo root
+for %%F in ("%LIST_FILE%" "%VIDEO_DIR_FILE%" "%AUDIO_DIR_FILE%" "%THUMBNAIL_DIR_FILE%" "%BROWSER_FILE%") do (
+	if not exist "%%~F" if exist "%DEPS_FOLDER%\%%~nxF" move /-Y "%DEPS_FOLDER%\%%~nxF" "%%~F" <nul >nul 2>&1
+	if not exist "%%~F" if exist "%%~nxF" move /-Y "%%~nxF" "%%~F" <nul >nul 2>&1
 )
-if exist "video_dir.txt" (
-	if not exist "%VIDEO_DIR_FILE%" move "video_dir.txt" "%VIDEO_DIR_FILE%" >nul 2>&1
-)
-if exist "audio_dir.txt" (
-	if not exist "%AUDIO_DIR_FILE%" move "audio_dir.txt" "%AUDIO_DIR_FILE%" >nul 2>&1
-)
-if exist "thumbnail_dir.txt" (
-	if not exist "%THUMBNAIL_DIR_FILE%" move "thumbnail_dir.txt" "%THUMBNAIL_DIR_FILE%" >nul 2>&1
-)
-if exist "browser_choice.txt" (
-	if not exist "%BROWSER_FILE%" move "browser_choice.txt" "%BROWSER_FILE%" >nul 2>&1
-)
+
 if exist "temp_format_check.txt" (
 	del "temp_format_check.txt" >nul 2>&1
 )
@@ -877,5 +871,6 @@ start "" "yt-dlp-format-checker.bat"
 goto MAIN_MENU
 
 :END
+endlocal
 endlocal
 exit /b

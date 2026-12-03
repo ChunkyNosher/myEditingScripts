@@ -5,7 +5,7 @@ class BindingStore {
         this.configPath := configPath
         this.defaultsPath := defaultsPath
         this.rootDir := RegExReplace(configPath, "\\[^\\]+$", "")
-        this.backupDir := this.rootDir "\\backups"
+        this.backupDir := this.rootDir "\backups"
         this.Reload()
     }
 
@@ -148,7 +148,7 @@ class BindingStore {
             backupName .= "." fileExt
         }
 
-        backupPath := this.backupDir "\\" backupName
+        backupPath := this.backupDir "\" backupName
         FileCopy(sourcePath, backupPath, true)
         return backupPath
     }

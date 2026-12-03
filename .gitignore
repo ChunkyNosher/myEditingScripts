@@ -7,8 +7,26 @@ temp_full_format.txt
 yt-dlp batch downloader dependencies/temp_*.txt
 yt-dlp batch downloader dependencies/*.debug
 
-# Keep logs folder but allow user to commit specific logs if needed
-# (logs are not ignored by default as they may be useful for troubleshooting)
+# Generated yt-dlp logs (keep the README and placeholder)
+yt-dlp batch downloader dependencies/logs/*
+!yt-dlp batch downloader dependencies/logs/README.md
+!yt-dlp batch downloader dependencies/logs/placeholder
+
+# Personal config lives in its own private git repo (see personal.example/README.md)
+/personal/
+
+# Legacy locations of personal state (now under personal/)
+RightModifierHotkeys_v4/RightModifierHotkeys_v4.config.json
+RightModifierHotkeys_v4/RightModifierHotkeys_v4.actions.json
+RightModifierHotkeys_v4/backups/
+yt-dlp batch downloader dependencies/yt_download_list.txt
+yt-dlp batch downloader dependencies/*_dir.txt
+yt-dlp batch downloader dependencies/browser_choice.txt
+*.lnk
+
+# Local tooling
+.delta/
+.venv/
 
 # Python cache files
 __pycache__/

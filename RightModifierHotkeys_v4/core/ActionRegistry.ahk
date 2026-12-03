@@ -298,7 +298,13 @@ class ActionRegistry {
         }
 
         this.batchPids[actionId] := 0
-        Run(actionData["scriptPath"], , , &batchPid)
+        scriptPath := actionData["scriptPath"]
+        if !RegExMatch(scriptPath, "i)^(?:[a-z]:|\\\\)") {
+            SplitPath(A_ScriptDir, , &repoRoot)
+            scriptPath := repoRoot "\" scriptPath
+        }
+        SplitPath(scriptPath, , &workingDir)
+        Run(this.QuoteArgument(scriptPath), workingDir, , &batchPid)
         Sleep(1000)
 
         if !batchPid {

@@ -10,24 +10,8 @@ OpenAllFolders() {
     SHORT_WAIT  := 550
     QUICK_WAIT  := 350
     
-    ; Define folder paths directly in the function
-    folderArray := []
-    folderArray.Push("D:\Example External Drive")
-    folderArray.Push("Downloads")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Video Specific Assets and Footage\Example Project\Images")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Video Specific Assets and Footage\Example Project\Video")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Video Specific Assets and Footage\Example Project\Footage and Audio Clips")
-    folderArray.Push("E:\Example Folder\Snipping Tool and Screenshots\Screenshots")
-    folderArray.Push("E:\Example Folder\Photoshop Projects\Final Project")
-    folderArray.Push("E:\Example Folder\Recordings")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Universal Assets")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Universal Assets\Universal Video Assets")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Universal Assets\Universal Image Assets")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Universal Assets\Universal Audio Assets")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Universal Assets\Universal Audio Assets\Music")
-    folderArray.Push("D:\Example External Drive\Premiere Projects\Universal Assets\Universal Audio Assets\SFX")
-    folderArray.Push("E:\Example Folder\Audition Projects\Final Recordings")
-    folderArray.Push("E:\Example Folder\After Effects Projects\Final Projects")
+    ; Load folder paths from personal\open-folders.txt, or fall back to generic defaults
+    folderArray := LoadOpenFoldersList()
     
     ; Start File Explorer
     Run, explorer.exe
@@ -61,6 +45,28 @@ OpenAllFolders() {
             Sleep, MED_WAIT
         }
     }
+}
+
+; Reads personal\open-folders.txt if present; otherwise returns generic defaults.
+LoadOpenFoldersList() {
+    folders := []
+    configPath := A_ScriptDir "\personal\open-folders.txt"
+    if (FileExist(configPath)) {
+        FileRead, rawList, %configPath%
+        Loop, Parse, rawList, `n, `r
+        {
+            line := Trim(A_LoopField)
+            if (line = "" || SubStr(line, 1, 1) = ";")
+                continue
+            folders.Push(line)
+        }
+    }
+    if (folders.Length() = 0) {
+        folders.Push("Downloads")
+        folders.Push(A_MyDocuments)
+        folders.Push(A_Desktop)
+    }
+    return folders
 }
 
 ; Always register the hotkey, even when included

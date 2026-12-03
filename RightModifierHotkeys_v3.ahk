@@ -127,6 +127,9 @@ HotkeyConfig["NumpadDiv"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAl
 ; back (the phase after a high one is always rolled from cpsMin..threshold).
 global AutoClickerSettings := { "button": "Left", "cpsMin": 7, "cpsMax": 12, "highCpsThreshold": 9.5, "phaseMinMs": 1200, "phaseMaxMs": 4500, "jitterPct": 18, "holdMinMs": 18, "holdMaxMs": 42, "showToolTip": true }
 
+; Optional personal overrides (AutoClickerSettings, HotkeyConfig, etc.)
+#Include *i %A_ScriptDir%\personal\RightModifierHotkeys_v3.ahk
+
 ; =============================================
 ; MODIFIER TRACKING
 ; =============================================
@@ -241,7 +244,7 @@ LaunchYTDlpBatch() {
     }
     
     ; No existing process found, launch a new one
-    Run, "E:\chunky-dev\myEditingScripts\yt-dlp batch downloader.bat", , , batchPID
+    Run, "%A_ScriptDir%\yt-dlp batch downloader.bat", %A_ScriptDir%, , batchPID
     
     ; Wait a bit for the process to start and store the PID
     Sleep, 1000
@@ -271,7 +274,7 @@ LaunchYTDlpBatchChecker() {
     }
     
     ; No existing process found, launch a new one
-    Run, "E:\chunky-dev\myEditingScripts\yt-dlp-format-checker.bat", , , batchPID
+    Run, "%A_ScriptDir%\yt-dlp-format-checker.bat", %A_ScriptDir%, , batchPID
     
     ; Wait a bit for the process to start and store the PID
     Sleep, 1000

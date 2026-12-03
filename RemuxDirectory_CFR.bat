@@ -1,5 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
+set "SCRIPT_DIR=%~dp0"
 REM ============================================================================
 REM RemuxDirectory_CFR.bat  —  LOSSLESS MKV -> MP4 REMUX (NEW FILE)
 REM   Original: RemuxDirectory.bat  (left untouched per request)
@@ -32,8 +33,9 @@ set "VFRDET_FRAMES=2000"
 set "USE_FASTSTART=0"
 set "LOG_TIMINGS=1"
 
-REM --- Log setup (hardcoded to repo logs\) ---
-set "LOG_DIR=E:\chunky-dev\myEditingScripts\logs"
+REM --- Log setup (defaults to repo logs\) ---
+set "LOG_DIR=%SCRIPT_DIR%logs"
+if exist "%SCRIPT_DIR%personal\remux.cmd" call "%SCRIPT_DIR%personal\remux.cmd"
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%" >nul 2>&1
 for /f "delims=" %%T in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'"') do set "LOG_STAMP=%%T"
 set "LOG_FILE=%LOG_DIR%\%LOG_STAMP%.txt"

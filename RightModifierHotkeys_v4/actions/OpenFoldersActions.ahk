@@ -11,22 +11,10 @@ OpenAllFolders() {
     quickWait := 350
 
     folderPaths := [
-        "D:\Example External Drive",
         "Downloads",
-        "D:\Example External Drive\Premiere Projects\Video Specific Assets and Footage\Example Project\Images",
-        "D:\Example External Drive\Premiere Projects\Video Specific Assets and Footage\Example Project\Video",
-        "D:\Example External Drive\Premiere Projects\Video Specific Assets and Footage\Example Project\Footage and Audio Clips",
-        "E:\Example Folder\Snipping Tool and Screenshots\Screenshots",
-        "E:\Example Folder\Photoshop Projects\Final Project",
-        "E:\Example Folder\Recordings",
-        "D:\Example External Drive\Premiere Projects\Universal Assets",
-        "D:\Example External Drive\Premiere Projects\Universal Assets\Universal Video Assets",
-        "D:\Example External Drive\Premiere Projects\Universal Assets\Universal Image Assets",
-        "D:\Example External Drive\Premiere Projects\Universal Assets\Universal Audio Assets",
-        "D:\Example External Drive\Premiere Projects\Universal Assets\Universal Audio Assets\Music",
-        "D:\Example External Drive\Premiere Projects\Universal Assets\Universal Audio Assets\SFX",
-        "E:\Example Folder\Audition Projects\Final Recordings",
-        "E:\Example Folder\After Effects Projects\Final Projects"
+        "%USERPROFILE%\Documents",
+        "%USERPROFILE%\Pictures",
+        "%USERPROFILE%\Videos"
     ]
 
     Run("explorer.exe")

@@ -1,0 +1,9 @@
+; Folders opened as Explorer tabs by Open Folders v2.ahk
+; Copy this file to personal\open-folders.txt and list one folder path per line.
+; Blank lines and lines starting with ; are ignored; surrounding whitespace is trimmed.
+; Special Explorer locations like "Downloads" also work.
+
+Downloads
+C:\Users\YourName\Documents
+C:\Users\YourName\Videos\Projects
+C:\Users\YourName\Pictures\Screenshots

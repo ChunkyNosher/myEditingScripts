@@ -55,6 +55,9 @@ ahk_exe Overwatch.exe
 ahk_exe javaw.exe"
 )
 
+; Optional personal overrides (gitignored): can reassign tooltips, timeout, boost, limit, SuspensionList
+#Include *i %A_ScriptDir%\personal\Accelerated_Scrolling.ahk
+
 ; Watch the active window and suspend/resume all hotkeys accordingly.
 SetTimer, CheckActiveWindow, 100
 return

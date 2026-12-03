@@ -26,8 +26,24 @@ App_Boot() {
         App_RelaunchAsAdmin()
     }
 
-    store := BindingStore(A_ScriptDir "\RightModifierHotkeys_v4.config.json", A_ScriptDir "\RightModifierHotkeys_v4.defaults.json")
-    registry := ActionRegistry(A_ScriptDir "\RightModifierHotkeys_v4.actions.json", store, A_ScriptDir "\RightModifierHotkeys_v4.actions.defaults.json")
+    SplitPath(A_ScriptDir, , &repoRoot)
+    personalDir := repoRoot "\personal\RightModifierHotkeys_v4"
+    if !DirExist(personalDir) {
+        DirCreate(personalDir)
+    }
+
+    configName := "RightModifierHotkeys_v4.config.json"
+    actionsName := "RightModifierHotkeys_v4.actions.json"
+    for fileName in [configName, actionsName] {
+        legacyPath := A_ScriptDir "\" fileName
+        personalPath := personalDir "\" fileName
+        if !FileExist(personalPath) && FileExist(legacyPath) {
+            FileMove(legacyPath, personalPath)
+        }
+    }
+
+    store := BindingStore(personalDir "\" configName, A_ScriptDir "\RightModifierHotkeys_v4.defaults.json")
+    registry := ActionRegistry(personalDir "\" actionsName, store, A_ScriptDir "\RightModifierHotkeys_v4.actions.defaults.json")
     warningMessage := registry.GetLoadWarning()
     if (warningMessage != "") {
         MsgBox(warningMessage, "Action Database Repaired", "Icon!")

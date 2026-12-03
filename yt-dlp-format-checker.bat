@@ -1,4 +1,6 @@
 @echo off
+setlocal DisableDelayedExpansion
+cd /d "%~dp0" || exit /b 1
 setlocal EnableDelayedExpansion
 
 rem ==============================
@@ -6,18 +8,26 @@ rem Dependencies folder setup
 rem ==============================
 set "DEPS_FOLDER=yt-dlp batch downloader dependencies"
 
-rem Use dependencies folder for files
-set "LIST_FILE=%DEPS_FOLDER%\yt_download_list.txt"
-set "BROWSER_FILE=%DEPS_FOLDER%\browser_choice.txt"
 set "JSON_FILE=%DEPS_FOLDER%\temp_format_check.json"
 set "PS_SCRIPT=%DEPS_FOLDER%\format_detector.ps1"
 
-rem Fallback to old location if dependencies folder doesn't exist
-if not exist "%DEPS_FOLDER%" (
-    set "LIST_FILE=yt_download_list.txt"
-    set "BROWSER_FILE=browser_choice.txt"
-    set "JSON_FILE=temp_format_check.json"
-    set "PS_SCRIPT=format_detector.ps1"
+rem Support a legacy root-level helper while keeping temporary files in dependencies
+if not exist "%PS_SCRIPT%" if exist "format_detector.ps1" set "PS_SCRIPT=format_detector.ps1"
+if not exist "%DEPS_FOLDER%" mkdir "%DEPS_FOLDER%"
+
+rem Define private user file paths
+set "USER_FOLDER=personal\yt-dlp"
+if not exist "%USER_FOLDER%" mkdir "%USER_FOLDER%"
+set "LIST_FILE=%USER_FOLDER%\yt_download_list.txt"
+set "VIDEO_DIR_FILE=%USER_FOLDER%\video_dir.txt"
+set "AUDIO_DIR_FILE=%USER_FOLDER%\audio_dir.txt"
+set "THUMBNAIL_DIR_FILE=%USER_FOLDER%\thumbnail_dir.txt"
+set "BROWSER_FILE=%USER_FOLDER%\browser_choice.txt"
+
+rem Migrate user files from dependencies first, then the repo root
+for %%F in ("%LIST_FILE%" "%VIDEO_DIR_FILE%" "%AUDIO_DIR_FILE%" "%THUMBNAIL_DIR_FILE%" "%BROWSER_FILE%") do (
+    if not exist "%%~F" if exist "%DEPS_FOLDER%\%%~nxF" move /-Y "%DEPS_FOLDER%\%%~nxF" "%%~F" <nul >nul 2>&1
+    if not exist "%%~F" if exist "%%~nxF" move /-Y "%%~nxF" "%%~F" <nul >nul 2>&1
 )
 
 :MAIN_MENU
@@ -180,6 +190,7 @@ pause
 goto MAIN_MENU
 
 :END
+endlocal
 endlocal
 exit /b
 
