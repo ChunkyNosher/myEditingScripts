@@ -200,6 +200,8 @@ class ActionRegistry {
                 return this.ApplyPremiereSlidePreset(actionData["presetName"])
             case "script":
                 return this.ExecuteScript(actionData)
+            case "toggle_auto_clicker":
+                return AutoClicker.Toggle(actionData)
         }
 
         OutputDebug("RightModifierHotkeys_v4: unsupported action kind '" kind "'.")

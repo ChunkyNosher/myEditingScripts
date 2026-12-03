@@ -166,6 +166,22 @@
       "data": {
         "presetName": "Slide in from left"
       }
+    },
+    {
+      "id": "toggle_auto_clicker",
+      "label": "Toggle Auto Clicker (variable CPS)",
+      "kind": "toggle_auto_clicker",
+      "data": {
+        "button": "Left",
+        "cpsMin": 9,
+        "cpsMax": 14,
+        "phaseMinMs": 1200,
+        "phaseMaxMs": 4500,
+        "jitterPct": 18,
+        "holdMinMs": 18,
+        "holdMaxMs": 42,
+        "showToolTip": true
+      }
     }
   ]
 }

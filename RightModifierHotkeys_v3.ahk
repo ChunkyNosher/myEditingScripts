@@ -42,7 +42,7 @@ HotkeyConfig["SC023"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": 
 HotkeyConfig["SC017"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "i"
 HotkeyConfig["SC024"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "j"
 HotkeyConfig["SC025"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "k"
-HotkeyConfig["SC026"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "l"
+HotkeyConfig["SC026"] := { "RCtrl": "", "RAlt": "", "RShift": "ToggleAutoClicker", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "l"
 HotkeyConfig["SC032"] := { "RCtrl": "LaunchOneCommander", "RAlt": "!{F23}", "RShift": "+{F23}", "RCtrl_RAlt": "", "RCtrl_RShift": "OpenAllFolders", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "m"
 HotkeyConfig["SC031"] := { "RCtrl": "LaunchPremiere", "RAlt": "", "RShift": "ActivateNotepadPlusPlus", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "n"
 HotkeyConfig["SC018"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "o"
@@ -114,6 +114,18 @@ HotkeyConfig["SC04E"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": 
 HotkeyConfig["SC04A"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "NumpadSub"
 HotkeyConfig["SC037"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "NumpadMult"
 HotkeyConfig["NumpadDiv"] := { "RCtrl": "", "RAlt": "", "RShift": "", "RCtrl_RAlt": "", "RCtrl_RShift": "", "RAlt_RShift": "", "RCtrl_RAlt_RShift": "" } ; "NumpadDiv"
+
+; =============================================
+; AUTO CLICKER SETTINGS (RShift+L arms/disarms)
+; =============================================
+; While armed, the clicker only runs while you hold left click and stops when
+; you let go. A quick tap is still a single normal click.
+; Each phase picks a random CPS in [cpsMin, cpsMax] that lasts a random
+; [phaseMinMs, phaseMaxMs]. Every click interval also gets +/- jitterPct
+; jitter, and every press is held for a random [holdMinMs, holdMaxMs].
+; A phase above highCpsThreshold is "high"; two high phases never run back to
+; back (the phase after a high one is always rolled from cpsMin..threshold).
+global AutoClickerSettings := { "button": "Left", "cpsMin": 7, "cpsMax": 12, "highCpsThreshold": 9.5, "phaseMinMs": 1200, "phaseMaxMs": 4500, "jitterPct": 18, "holdMinMs": 18, "holdMaxMs": 42, "showToolTip": true }
 
 ; =============================================
 ; MODIFIER TRACKING
@@ -205,6 +217,12 @@ HandleHotkey(key) {
 ; =============================================
 
 #Include Premiere Preset Hotkeys.ahk
+#Include AutoClicker_AHKv1.ahk
+
+ToggleAutoClicker() {
+    global AutoClickerSettings
+    AutoClicker.Toggle(AutoClickerSettings)
+}
 
 LaunchYTDlpBatch() {
     static batchPID := 0

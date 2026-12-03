@@ -3,7 +3,7 @@
 class Schema {
     static Version := 1
     static BindingTypes := ["action", "send_keys", "send_text", "empty"]
-    static ActionKinds := ["launch_batch_script", "launch_or_activate", "launch_or_cycle_group", "send_sequence_if_active", "toggle_always_on_top", "open_folders", "premiere_slide_preset", "script"]
+    static ActionKinds := ["launch_batch_script", "launch_or_activate", "launch_or_cycle_group", "send_sequence_if_active", "toggle_always_on_top", "open_folders", "premiere_slide_preset", "script", "toggle_auto_clicker"]
 
     static CreateConfigDocument() {
         return Map(
@@ -256,6 +256,45 @@ class Schema {
                     "workingDir", workingDir,
                     "wait", !!waitForExit
                 )
+
+            case "toggle_auto_clicker":
+                button := data.Get("button", "Left")
+                if !Schema.ArrayHasValue(["Left", "Right", "Middle"], button) {
+                    return ""
+                }
+
+                cpsMin := Schema.NormalizeNumber(data.Get("cpsMin", 9), 9)
+                cpsMax := Schema.NormalizeNumber(data.Get("cpsMax", 14), 14)
+                phaseMinMs := Schema.NormalizeInteger(data.Get("phaseMinMs", 1200), 1200)
+                phaseMaxMs := Schema.NormalizeInteger(data.Get("phaseMaxMs", 4500), 4500)
+                jitterPct := Schema.NormalizeInteger(data.Get("jitterPct", 18), 18)
+                holdMinMs := Schema.NormalizeInteger(data.Get("holdMinMs", 18), 18)
+                holdMaxMs := Schema.NormalizeInteger(data.Get("holdMaxMs", 42), 42)
+
+                if (cpsMin <= 0 || cpsMax < cpsMin || cpsMax > 100) {
+                    return ""
+                }
+                if (phaseMinMs <= 0 || phaseMaxMs < phaseMinMs) {
+                    return ""
+                }
+                if (jitterPct < 0 || jitterPct > 50) {
+                    return ""
+                }
+                if (holdMinMs < 0 || holdMaxMs < holdMinMs) {
+                    return ""
+                }
+
+                return Map(
+                    "button", button,
+                    "cpsMin", cpsMin,
+                    "cpsMax", cpsMax,
+                    "phaseMinMs", phaseMinMs,
+                    "phaseMaxMs", phaseMaxMs,
+                    "jitterPct", jitterPct,
+                    "holdMinMs", holdMinMs,
+                    "holdMaxMs", holdMaxMs,
+                    "showToolTip", !!data.Get("showToolTip", true)
+                )
         }
 
         return ""
@@ -375,6 +414,15 @@ class Schema {
         valueType := Type(value)
         if (valueType = "Integer" || valueType = "Float") {
             return Round(value)
+        }
+
+        return defaultValue
+    }
+
+    static NormalizeNumber(value, defaultValue) {
+        valueType := Type(value)
+        if (valueType = "Integer" || valueType = "Float") {
+            return value
         }
 
         return defaultValue

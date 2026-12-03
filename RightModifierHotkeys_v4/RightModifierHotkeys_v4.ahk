@@ -7,6 +7,7 @@ SetWorkingDir(A_ScriptDir)
 #Include %A_ScriptDir%\core\Schema.ahk
 #Include %A_ScriptDir%\core\BindingStore.ahk
 #Include %A_ScriptDir%\core\ActionRegistry.ahk
+#Include %A_ScriptDir%\core\AutoClicker.ahk
 #Include %A_ScriptDir%\core\HotkeyEngine.ahk
 #Include %A_ScriptDir%\gui\MainEditor.ahk
 

@@ -201,6 +201,9 @@
     "SC021": {
       "RCtrl": { "type": "action", "actionId": "launch_focusrite" }
     },
+    "SC026": {
+      "RShift": { "type": "action", "actionId": "toggle_auto_clicker" }
+    },
     "SC032": {
       "RCtrl": { "type": "action", "actionId": "launch_one_commander" },
       "RAlt": { "type": "send_keys", "value": "!{F23}" },
