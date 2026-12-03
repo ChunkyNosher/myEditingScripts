@@ -41,20 +41,64 @@ limit := 10000
 distance := 0
 vmax := 1
 
-; APPLICATIONS WHERE SCRIPT SHOULD BE DISABLED
-; Use #If to conditionally disable the hotkeys for specific applications
-#IfWinNotActive ahk_exe FortniteClient-Win64-Shipping.exe
-#IfWinNotActive ahk_exe Overwatch.exe
+; APPLICATIONS WHOSE FOCUS FULLY SUSPENDS THE SCRIPT
+; One window criterion per line (ahk_exe, ahk_class, or a window title).
+; While any of these apps is active, all hotkeys are suspended, so the mouse
+; wheel is passed straight through to the app untouched (no acceleration and
+; no simulated scroll). This replaces the old #IfWinNotActive lines, which did
+; not work as intended: in AHK v1 stacked #IfWin directives are mutually
+; exclusive, so only the last one (Overwatch) was ever in effect.
+SuspensionList :=
+(
+"ahk_exe FortniteClient-Win64-Shipping.exe
+ahk_exe Overwatch.exe
+ahk_exe javaw.exe"
+)
 
-; Key bindings (only active when NOT in Fortnite)
+; Watch the active window and suspend/resume all hotkeys accordingly.
+SetTimer, CheckActiveWindow, 100
+return
+
+CheckActiveWindow:
+    ; Does the active window match any entry in the suspension list?
+    ShouldSuspend := false
+    Loop, Parse, SuspensionList, `n, `r
+    {
+        if (A_LoopField = "")
+            continue
+        if (WinActive(A_LoopField))
+        {
+            ShouldSuspend := true
+            break
+        }
+    }
+
+    if (ShouldSuspend)
+    {
+        if (!A_IsSuspended)
+        {
+            Suspend, On
+            ; Remember the suspension was automatic so it can be lifted
+            ; automatically once one of the above apps loses focus.
+            AutoSuspended := true
+        }
+    }
+    else if (A_IsSuspended && AutoSuspended)
+    {
+        Suspend, Off
+        AutoSuspended := false
+    }
+return
+
+; Key bindings (disabled while the script is suspended)
 WheelUp::    Goto Scroll
 WheelDown::  Goto Scroll
 
-#IfWinNotActive  ; End the condition
-
-; Manual suspend toggle (works in all applications)
+; Manual suspend toggle (works in all applications). Its first line is the
+; Suspend command, which keeps this hotkey exempt from suspension.
 #WheelUp::
     Suspend, Toggle
+    AutoSuspended := false
     if (A_IsSuspended)
         QuickToolTip("Accelerated Scrolling SUSPENDED", 1000)
     else
